@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentSuccess AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">StudentSuccess AI</div>
+    </nav>
+
+    <!-- Main Welcome Section -->
+    <section class="hero">
+
+        <h1>Predict Your Academic Future</h1>
+
+        <p>
+            StudentSuccess AI uses Machine Learning to predict
+            your final examination marks based on your attendance,
+            quizzes, assignments, midterm marks, and study hours.
+        </p>
+
+        <a href="{{ url_for('prediction') }}" class="start-btn">
+    Start Prediction
+</a>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Prediction | StudentSuccess AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .form-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .form-container h1 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #2563eb;
+            font-size: 21px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .total-box {
+            background: #eff6ff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .predict-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">StudentSuccess AI</div>
+    </nav>
+
+    <div class="form-container">
+
+        <h1>Student Performance Prediction</h1>
+
+        <p class="form-description">
+            Enter your academic information to estimate your final examination marks.
+        </p>
+
+        <!-- Display Error Message -->
+        {% if error %}
+        <div class="error-box" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+
+        <!-- IMPORTANT: Complete Form Starts Here -->
+        <form action="{{ url_for('predict') }}"
+              method="POST"
+              novalidate>
+
+            <!-- Academic Information -->
+            <div class="form-section">
+
+                <h2>Academic Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="attendance">Attendance (%)</label>
+
+                        <input type="number"
+                               id="attendance"
+                               name="attendance"
+                               min="0"
+                               max="100"
+                               step="0.01"
+                               required
+                               value="{{ form_data.get('attendance', '') if form_data else '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="study_hours">Daily Study Hours</label>
+
+                        <input type="number"
+                               id="study_hours"
+                               name="study_hours"
+                               min="0"
+                               max="24"
+                               step="0.01"
+                               required
+                               value="{{ form_data.get('study_hours', '') if form_data else '' }}">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quiz Marks -->
+            <div class="form-section">
+
+                <h2>Quiz Marks</h2>
+
+                <div class="form-grid">
+
+                    {% for i in range(1, 5) %}
+
+                    <div class="form-group">
+
+                        <label for="quiz{{ i }}">
+                            Quiz {{ i }} (out of 3.75)
+                        </label>
+
+                        <input type="number"
+                               id="quiz{{ i }}"
+                               name="quiz{{ i }}"
+                               min="0"
+                               max="3.75"
+                               step="0.01"
+                               required
+                               value="{{ form_data.get('quiz' ~ i, '') if form_data else '' }}">
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="total-box">
+                    Total Quiz Marks:
+                    <span id="quizTotal">0.00</span> / 15
+                </div>
+
+            </div>
+
+
+            <!-- Assignment Marks -->
+            <div class="form-section">
+
+                <h2>Assignment Marks</h2>
+
+                <div class="form-grid">
+
+                    {% for i in range(1, 5) %}
+
+                    <div class="form-group">
+
+                        <label for="assignment{{ i }}">
+                            Assignment {{ i }} (out of 2.5)
+                        </label>
+
+                        <input type="number"
+                               id="assignment{{ i }}"
+                               name="assignment{{ i }}"
+                               min="0"
+                               max="2.5"
+                               step="0.01"
+                               required
+                               value="{{ form_data.get('assignment' ~ i, '') if form_data else '' }}">
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="total-box">
+                    Total Assignment Marks:
+                    <span id="assignmentTotal">0.00</span> / 10
+                </div>
+
+            </div>
+
+
+            <!-- Midterm Marks -->
+            <div class="form-section">
+
+                <h2>Midterm Examination</h2>
+
+                <div class="form-group">
+
+                    <label for="midterm">
+                        Midterm Marks (out of 25)
+                    </label>
+
+                    <input type="number"
+                           id="midterm"
+                           name="midterm"
+                           min="0"
+                           max="25"
+                           step="0.01"
+                           required
+                           value="{{ form_data.get('midterm', '') if form_data else '' }}">
+
+                </div>
+
+            </div>
+
+
+            <!-- Submit Button -->
+            <button type="submit" class="predict-btn">
+                Predict Final Examination Marks
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">Back to Home</a>
+
+    </div>
+
+
+    <!-- Automatic Total Calculation -->
+    <script>
+
+        function calculateTotals() {
+
+            let quizTotal = 0;
+
+            for (let i = 1; i <= 4; i++) {
+
+                quizTotal += Number(
+                    document.getElementById("quiz" + i).value
+                ) || 0;
+
+            }
+
+            document.getElementById("quizTotal").textContent =
+                quizTotal.toFixed(2);
+
+
+            let assignmentTotal = 0;
+
+            for (let i = 1; i <= 4; i++) {
+
+                assignmentTotal += Number(
+                    document.getElementById("assignment" + i).value
+                ) || 0;
+
+            }
+
+            document.getElementById("assignmentTotal").textContent =
+                assignmentTotal.toFixed(2);
+
+        }
+
+
+        document.querySelectorAll("input").forEach(function(input) {
+
+            input.addEventListener("input", calculateTotals);
+
+        });
+
+        calculateTotals();
+
+    </script>
+
+</body>
+</html>
