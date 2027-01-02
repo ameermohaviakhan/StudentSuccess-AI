@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bulk Prediction Results | StudentSuccess AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Bulk Prediction Results</h1>
+
+        <p>
+            Your students' final examination marks have been predicted
+            successfully.
+        </p>
+
+        <div class="bulk-card">
+
+            <h2>Student Prediction Summary</h2>
+
+            <div class="table-container">
+
+                <table class="results-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Attendance</th>
+                            <th>Study Hours</th>
+                            <th>Quiz Total</th>
+                            <th>Assignment Total</th>
+                            <th>Midterm</th>
+                            <th>Predicted Final Marks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in results %}
+
+                        <tr>
+                            <td>{{ student.Student_ID }}</td>
+                            <td>{{ student.Attendance }}</td>
+                            <td>{{ student.Study_Hours }}</td>
+                            <td>{{ student.Quiz_Total }}</td>
+                            <td>{{ student.Assignment_Total }}</td>
+                            <td>{{ student.Midterm }}</td>
+                            <td class="predicted-mark">
+                                {{ student.Predicted_Final_Marks }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <br>
+<!-- Download CSV Results -->
+<a href="{{ url_for('download_bulk_results', download_id=download_id, file_format='csv') }}"
+   class="download-btn">
+    Download Results as CSV
+</a>
+
+<!-- Download Excel Results -->
+<a href="{{ url_for('download_bulk_results', download_id=download_id, file_format='xlsx') }}"
+   class="download-btn">
+    Download Results as Excel
+</a>
+            <a href="{{ url_for('bulk_prediction') }}" class="download-btn">
+                Predict More Students
+            </a>
+
+            <a href="/" class="download-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

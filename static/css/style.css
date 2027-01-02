@@ -68,3 +68,160 @@ body {
     background-color: #1d4ed8;
     transform: translateY(-2px);
 }
+/* Prediction Buttons Styling */
+
+.hero .start-btn {
+    display: inline-block;
+    margin: 12px 10px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero .start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+/* Bulk Prediction Page */
+
+.bulk-card {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.bulk-card h2 {
+    color: #1e3a5f;
+    margin-bottom: 15px;
+}
+
+.bulk-card p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.bulk-card input[type="file"] {
+    width: 90%;
+    padding: 15px;
+    border: 2px dashed #3498db;
+    border-radius: 8px;
+    background: #f5f9ff;
+    cursor: pointer;
+}
+
+.bulk-card button {
+    padding: 14px 30px;
+    background: #087f8c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bulk-card button:hover {
+    background: #065f68;
+    transform: translateY(-2px);
+}
+
+.container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.container h1 {
+    color: #1e3a5f;
+    margin-bottom: 15px;
+}
+
+.container > p {
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.container > a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #087f8c;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* Sample Template Download Buttons */
+
+.template-download {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f0f7ff;
+    border-radius: 10px;
+}
+
+.template-download h3 {
+    color: #1e3a5f;
+}
+
+.template-download p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.download-btn {
+    display: inline-block;
+    margin: 8px;
+    padding: 12px 20px;
+    background: #1e3a5f;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #087f8c;
+    transform: translateY(-2px);
+}
+/* Bulk Prediction Results Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.results-table th {
+    background: #1e3a5f;
+    color: white;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+.results-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: center;
+}
+
+.results-table tr:hover {
+    background: #f0f7ff;
+}
+
+.predicted-mark {
+    color: #087f8c;
+    font-weight: bold;
+    font-size: 17px;
+}
